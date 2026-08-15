@@ -24,6 +24,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const description = temperament.oneLiner;
 
   return {
+    metadataBase: new URL("https://gijilsaju-adult-final.vercel.app"),
     title,
     description,
     openGraph: {
