@@ -2,6 +2,7 @@
 
 import { GRAPH_INTRO_URL, GRAPH_STORE_URL } from "@/data/forces/forces";
 import type { ForceResult } from "@/types/saju";
+import { ForceHero } from "./ForceHero";
 import { ShareButtons } from "./ShareButtons";
 
 interface Props {
@@ -11,35 +12,10 @@ interface Props {
 
 export function ResultScreen({ result, onReset }: Props) {
   const { force } = result;
-  // 정의문은 ", 또는 " 앞뒤로 두 줄로 나누어 보여 줍니다 (글은 그대로)
-  const [first, second] = force.definition.split(", 또는 ");
-  const definitionLines = [`${first},`, "or", second];
 
   return (
     <div>
-      <p style={{ fontSize: 12, color: "var(--text-muted)", textAlign: "center", margin: 0 }}>나의 대표 힘</p>
-
-      <p
-        style={{
-          fontSize: 38,
-          fontWeight: 700,
-          margin: "14px 0 4px",
-          textAlign: "center",
-          color: force.color,
-          lineHeight: 1.2,
-        }}
-      >
-        {force.name}
-      </p>
-      <p style={{ fontSize: 12, color: "var(--text-muted)", lineHeight: 1.7, margin: "0 0 16px", textAlign: "center" }}>
-        {definitionLines[0]}
-        <br />
-        <span style={{ display: "inline-block", fontSize: 11, letterSpacing: 2, color: force.color, opacity: 0.8, fontWeight: 700 }}>
-          {definitionLines[1]}
-        </span>
-        <br />
-        {definitionLines[2]}
-      </p>
+      <ForceHero force={force} label="나의 대표 힘" />
 
       <div
         style={{

@@ -4,10 +4,9 @@ import { Logo } from "./Logo";
 export function LoadingScreen() {
   return (
     <div style={{ padding: "48px 0", textAlign: "center" }}>
-      <div style={{ marginBottom: 20 }}>
-        <Logo size={112} animated />
+      <div style={{ marginBottom: 32 }}>
+        <Logo width={220} animated />
       </div>
-      <p style={{ fontSize: 14, color: "var(--text-muted)", margin: "0 0 24px", letterSpacing: 1 }}>기질등대연구소</p>
       <div style={{ marginBottom: 24 }}>
         <ForceDots animated />
       </div>

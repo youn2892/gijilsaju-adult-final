@@ -96,9 +96,8 @@ export function InputScreen({ onSubmit }: Props) {
 
   return (
     <div>
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, margin: "0 0 14px" }}>
-        <Logo size={64} />
-        <p style={{ fontSize: 13, color: "var(--text-muted)", margin: 0, letterSpacing: 1 }}>기질등대연구소</p>
+      <div style={{ margin: "0 0 20px" }}>
+        <Logo width={170} />
       </div>
 
       <p
@@ -238,11 +237,11 @@ export function InputScreen({ onSubmit }: Props) {
           밤 11시~새벽 1시생은 결과가 다를 수 있습니다. &apos;출생시간을 모릅니다&apos;를 체크해 주세요.
         </p>
         <p style={{ fontSize: 12, color: "var(--accent-text)", margin: "6px 0 0", lineHeight: 1.7 }}>
-          결과에서 &apos;나의 대표 힘 자세히 보기&apos;를 눌러{" "}
+          결과의 &apos;나의 대표 힘 자세히 보기&apos; 글에 생년월일과 출생시간을{" "}
           <span style={{ fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>
             비밀댓글
           </span>
-          로 생년월일·출생시간을 남겨 주세요.
+          로 남겨 주시면 <b>정확한 대표 힘을 알려 드립니다.</b>
         </p>
       </div>
 

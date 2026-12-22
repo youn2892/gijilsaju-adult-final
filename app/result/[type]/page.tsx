@@ -1,3 +1,4 @@
+import { ForceHero } from "@/app/components/ForceHero";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -32,13 +33,7 @@ export default function SharedResultPage({ params }: Props) {
 
   return (
     <main>
-      <p style={{ fontSize: 12, color: "var(--text-muted)", textAlign: "center", margin: 0 }}>
-        친구가 공유한 대표 힘
-      </p>
-
-      <p style={{ fontSize: 40, fontWeight: 700, margin: "28px 0 20px", textAlign: "center", color: force.color }}>
-        {force.name}
-      </p>
+      <ForceHero force={force} label="친구가 공유한 대표 힘" />
 
       <div
         style={{
