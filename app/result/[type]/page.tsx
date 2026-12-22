@@ -37,7 +37,7 @@ export default function SharedResultPage({ params }: Props) {
 
       <div
         style={{
-          background: "var(--surface)",
+          background: "#FFFDF9",
           border: "1px solid var(--border)",
           borderRadius: "var(--radius-lg)",
           padding: 20,
@@ -48,16 +48,7 @@ export default function SharedResultPage({ params }: Props) {
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 16, justifyContent: "center" }}>
         {force.keywords.map((keyword) => (
-          <span
-            key={keyword}
-            style={{
-              fontSize: 13,
-              padding: "6px 12px",
-              borderRadius: "var(--radius)",
-              background: "var(--accent-bg)",
-              color: force.color,
-            }}
-          >
+          <span key={keyword} className="chip" style={{ color: force.color, borderColor: force.color }}>
             {keyword}
           </span>
         ))}

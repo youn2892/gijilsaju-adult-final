@@ -19,25 +19,16 @@ export function ResultScreen({ result, onReset }: Props) {
 
       <div
         style={{
-          background: "var(--surface)",
+          background: "#FFFDF9",
           border: "1px solid var(--border)",
           borderRadius: "var(--radius-lg)",
           padding: 16,
         }}
       >
-        <p style={{ fontSize: 15, lineHeight: 1.7, margin: 0 }}>{force.oneLiner}</p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 12 }}>
+        <p style={{ fontSize: 16, fontWeight: 500, lineHeight: 1.7, margin: 0 }}>{force.oneLiner}</p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 14 }}>
           {force.keywords.map((keyword) => (
-            <span
-              key={keyword}
-              style={{
-                fontSize: 12,
-                padding: "5px 10px",
-                borderRadius: "var(--radius)",
-                background: "var(--accent-bg)",
-                color: force.color,
-              }}
-            >
+            <span key={keyword} className="chip" style={{ color: force.color, borderColor: force.color }}>
               {keyword}
             </span>
           ))}
