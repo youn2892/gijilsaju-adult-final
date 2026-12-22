@@ -18,14 +18,18 @@ export function ResultScreen({ result, onReset }: Props) {
 
       <p
         style={{
-          fontSize: 40,
+          fontSize: 38,
           fontWeight: 700,
-          margin: "28px 0 20px",
+          margin: "14px 0 4px",
           textAlign: "center",
           color: force.color,
+          lineHeight: 1.2,
         }}
       >
         {force.name}
+      </p>
+      <p style={{ fontSize: 12, color: "var(--text-muted)", lineHeight: 1.6, margin: "0 0 16px", textAlign: "center" }}>
+        {force.definition}
       </p>
 
       <div
@@ -33,55 +37,49 @@ export function ResultScreen({ result, onReset }: Props) {
           background: "var(--surface)",
           border: "1px solid var(--border)",
           borderRadius: "var(--radius-lg)",
-          padding: 20,
+          padding: 16,
         }}
       >
-        <p style={{ fontSize: 16, lineHeight: 1.7, margin: 0 }}>{force.oneLiner}</p>
+        <p style={{ fontSize: 15, lineHeight: 1.7, margin: 0 }}>{force.oneLiner}</p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 12 }}>
+          {force.keywords.map((keyword) => (
+            <span
+              key={keyword}
+              style={{
+                fontSize: 12,
+                padding: "5px 10px",
+                borderRadius: "var(--radius)",
+                background: "var(--accent-bg)",
+                color: force.color,
+              }}
+            >
+              {keyword}
+            </span>
+          ))}
+        </div>
       </div>
 
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 16, justifyContent: "center" }}>
-        {force.keywords.map((keyword) => (
-          <span
-            key={keyword}
-            style={{
-              fontSize: 13,
-              padding: "6px 12px",
-              borderRadius: "var(--radius)",
-              background: "var(--accent-bg)",
-              color: force.color,
-            }}
-          >
-            {keyword}
-          </span>
-        ))}
-      </div>
-
-      <p style={{ fontSize: 12, color: "var(--text-muted)", lineHeight: 1.7, margin: "16px 0 0", textAlign: "center" }}>
-        {force.name} · {force.definition}
-      </p>
-
-      <p style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.7, margin: "16px 0 0" }}>
-        대표 힘은 나를 나타내는 여러 힘 가운데 하나입니다. 한 가지 힘만으로 사람을 다 설명할 수는 없습니다.
-      </p>
-      <p style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.7, margin: "6px 0 0" }}>
-        다섯 가지 힘이 어떤 모양으로 놓였는지는{" "}
+      <p style={{ fontSize: 12, color: "var(--text-secondary)", lineHeight: 1.7, margin: "12px 2px 0" }}>
+        대표 힘은 나를 나타내는 여러 힘 가운데 하나입니다. 한 가지 힘만으로 사람을 다 설명할 수는 없습니다. 다섯 가지 힘이
+        어떤 모양으로 놓였는지는{" "}
         <span style={{ color: force.color, fontWeight: 500 }}>기질등대 그래프</span>에서 볼 수 있습니다.
       </p>
 
-      <a href={force.blogUrl} target="_blank" rel="noopener noreferrer" style={{ display: "block", marginTop: 24 }}>
+      <a href={force.blogUrl} target="_blank" rel="noopener noreferrer" style={{ display: "block", marginTop: 16 }}>
         <button className="primary" style={{ width: "100%" }}>
           나의 힘 자세히 알아보기
         </button>
       </a>
 
-      <a href={GRAPH_INTRO_URL} target="_blank" rel="noopener noreferrer" style={{ display: "block", marginTop: 10 }}>
-        <button style={{ width: "100%" }}>기질등대 그래프 자세히 보기</button>
-      </a>
-
-      <a href={GRAPH_STORE_URL} target="_blank" rel="noopener noreferrer" style={{ display: "block", marginTop: 10 }}>
-        <button style={{ width: "100%" }}>기질등대 그래프 구매하기</button>
-      </a>
-      <p style={{ fontSize: 12, color: "var(--text-muted)", textAlign: "center", margin: "6px 0 0" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)", gap: 8, marginTop: 8 }}>
+        <a href={GRAPH_INTRO_URL} target="_blank" rel="noopener noreferrer" style={{ display: "block" }}>
+          <button style={{ width: "100%", fontSize: 13, padding: "11px 4px" }}>그래프 자세히 보기</button>
+        </a>
+        <a href={GRAPH_STORE_URL} target="_blank" rel="noopener noreferrer" style={{ display: "block" }}>
+          <button style={{ width: "100%", fontSize: 13, padding: "11px 4px" }}>그래프 구매하기</button>
+        </a>
+      </div>
+      <p style={{ fontSize: 11, color: "var(--text-muted)", textAlign: "center", margin: "6px 0 0" }}>
         만 16세부터 구매할 수 있습니다.
       </p>
 
