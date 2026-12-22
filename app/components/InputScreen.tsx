@@ -4,6 +4,7 @@ import { useState } from "react";
 import { BirthInput, Calendar, Gender } from "@/types/saju";
 import { lunarToSolar } from "@/lib/lunar";
 import { ForceDots } from "./ForceDots";
+import { Logo } from "./Logo";
 import { ShareButtons } from "./ShareButtons";
 
 interface Props {
@@ -95,7 +96,10 @@ export function InputScreen({ onSubmit }: Props) {
 
   return (
     <div>
-      <p style={{ fontSize: 14, color: "var(--text-muted)", textAlign: "center", margin: "0 0 12px" }}>기질등대연구소</p>
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, margin: "0 0 14px" }}>
+        <Logo size={64} />
+        <p style={{ fontSize: 13, color: "var(--text-muted)", margin: 0, letterSpacing: 1 }}>기질등대연구소</p>
+      </div>
 
       <p
         style={{
@@ -231,15 +235,14 @@ export function InputScreen({ onSubmit }: Props) {
         }}
       >
         <p style={{ fontSize: 12, color: "var(--accent-text)", margin: 0, lineHeight: 1.7 }}>
-          밤 11시~새벽 1시는 날짜가 바뀌는 시간대라 결과가 다르게 나올 수 있습니다. 이 시간대에
-          태어나셨다면 &apos;출생시간을 모릅니다&apos;를 체크해 먼저 확인해 주세요.
+          밤 11시~새벽 1시생은 결과가 다를 수 있어요. &apos;출생시간을 모릅니다&apos;를 체크해 주세요.
         </p>
         <p style={{ fontSize: 12, color: "var(--accent-text)", margin: "6px 0 0", lineHeight: 1.7 }}>
-          이후 해당 힘 글에{" "}
+          결과에서 &apos;나의 대표 힘 자세히 보기&apos;를 눌러{" "}
           <span style={{ fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>
-            생년월일·출생시간을 비밀댓글
+            비밀댓글
           </span>
-          로 남겨 주시면 다시 확인해 드립니다.
+          로 생년월일·출생시간을 남겨 주세요.
         </p>
       </div>
 

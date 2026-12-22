@@ -13,7 +13,7 @@ export function ResultScreen({ result, onReset }: Props) {
   const { force } = result;
   // 정의문은 ", 또는 " 앞뒤로 두 줄로 나누어 보여 줍니다 (글은 그대로)
   const [first, second] = force.definition.split(", 또는 ");
-  const definitionLines = [`${first},`, `또는 ${second}`];
+  const definitionLines = [`${first},`, "or", second];
 
   return (
     <div>
@@ -34,7 +34,11 @@ export function ResultScreen({ result, onReset }: Props) {
       <p style={{ fontSize: 12, color: "var(--text-muted)", lineHeight: 1.7, margin: "0 0 16px", textAlign: "center" }}>
         {definitionLines[0]}
         <br />
-        {definitionLines[1]}
+        <span style={{ display: "inline-block", fontSize: 11, letterSpacing: 2, color: force.color, opacity: 0.8, fontWeight: 700 }}>
+          {definitionLines[1]}
+        </span>
+        <br />
+        {definitionLines[2]}
       </p>
 
       <div
