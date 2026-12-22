@@ -235,7 +235,7 @@ export function InputScreen({ onSubmit }: Props) {
         }}
       >
         <p style={{ fontSize: 12, color: "var(--accent-text)", margin: 0, lineHeight: 1.7 }}>
-          밤 11시~새벽 1시생은 결과가 다를 수 있어요. &apos;출생시간을 모릅니다&apos;를 체크해 주세요.
+          밤 11시~새벽 1시생은 결과가 다를 수 있습니다. &apos;출생시간을 모릅니다&apos;를 체크해 주세요.
         </p>
         <p style={{ fontSize: 12, color: "var(--accent-text)", margin: "6px 0 0", lineHeight: 1.7 }}>
           결과에서 &apos;나의 대표 힘 자세히 보기&apos;를 눌러{" "}
