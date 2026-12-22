@@ -1,17 +1,17 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { TEMPERAMENT_ORDER, TEMPERAMENT_TYPES } from "@/data/temperament/temperament-types";
+import { FORCES, FORCE_ORDER } from "@/data/forces/forces";
 
 export const runtime = "nodejs";
-export const alt = "기질사주 | 나의 기질 확인";
+export const alt = "기질등대연구소 | 나의 대표 힘";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function Image() {
   const [regular, bold] = await Promise.all([
-    readFile(join(process.cwd(), "app/fonts/NotoSansKR-regular.otf")),
-    readFile(join(process.cwd(), "app/fonts/NotoSansKR-bold.otf")),
+    readFile(join(process.cwd(), "app/fonts/NotoSansKR-regular.ttf")),
+    readFile(join(process.cwd(), "app/fonts/NotoSansKR-bold.ttf")),
   ]);
 
   return new ImageResponse(
@@ -24,25 +24,25 @@ export default async function Image() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          background: "#F7EEE8",
+          background: "#F8F2E7",
         }}
       >
         <div style={{ display: "flex", gap: 14, marginBottom: 28 }}>
-          {TEMPERAMENT_ORDER.map((key) => (
+          {FORCE_ORDER.map((key) => (
             <div
               key={key}
               style={{
                 width: 20,
                 height: 20,
                 borderRadius: "50%",
-                background: TEMPERAMENT_TYPES[key].color.circle,
+                background: FORCES[key].color,
                 display: "flex",
               }}
             />
           ))}
         </div>
         <div style={{ fontSize: 28, color: "#8a8378", fontFamily: "NotoSansKR", display: "flex" }}>
-          기질사주
+          기질등대연구소
         </div>
         <div
           style={{
@@ -54,7 +54,7 @@ export default async function Image() {
             display: "flex",
           }}
         >
-          나의 기질 확인
+          나의 대표 힘
         </div>
       </div>
     ),

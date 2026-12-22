@@ -1,13 +1,13 @@
 :root {
-  --page-bg: #f4f2ee;
-  --surface: #ffffff;
-  --surface-muted: #faf9f6;
-  --border: #e6e3db;
-  --text-primary: #1f1e1c;
-  --text-secondary: #6b6862;
-  --text-muted: #9a968c;
-  --accent-bg: #e6f1fb;
-  --accent-text: #0c447c;
+  --page-bg: #F8F2E7;
+  --surface: #FBF7EF;
+  --surface-muted: #F1E9D8;
+  --border: #D8CFBD;
+  --text-primary: #3E2E1C;
+  --text-secondary: #6B5A43;
+  --text-muted: #8B6B3F;
+  --accent-bg: #EFE6D3;
+  --accent-text: #6B4423;
   --radius: 10px;
   --radius-lg: 14px;
 }
@@ -64,7 +64,7 @@ button.primary {
 }
 
 button.primary:hover {
-  background: #34322e;
+  background: #5A432A;
 }
 
 input[type="text"],

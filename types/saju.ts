@@ -1,4 +1,4 @@
-import { TemperamentType } from "@/data/temperament/temperament-types";
+import type { Force } from "@/data/forces/forces";
 
 export type Gender = "male" | "female";
 
@@ -12,7 +12,6 @@ export interface BirthInput {
   timeUnknown: boolean;
 }
 
-export interface TemperamentResult {
-  gapjaLabel: string;
-  temperament: TemperamentType;
+export interface ForceResult {
+  force: Force;
 }

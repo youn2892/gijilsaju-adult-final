@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { BirthInput, Gender } from "@/types/saju";
-import { TemperamentDots } from "./TemperamentDots";
+import { ForceDots } from "./ForceDots";
 import { ShareButtons } from "./ShareButtons";
 
 interface Props {
@@ -75,7 +75,7 @@ export function InputScreen({ onSubmit }: Props) {
 
   return (
     <div>
-      <p style={{ fontSize: 14, color: "var(--text-muted)", textAlign: "center", margin: "0 0 12px" }}>기질사주</p>
+      <p style={{ fontSize: 14, color: "var(--text-muted)", textAlign: "center", margin: "0 0 12px" }}>기질등대연구소</p>
 
       <p
         style={{
@@ -88,11 +88,11 @@ export function InputScreen({ onSubmit }: Props) {
       >
         생년월일을 입력하면
         <br />
-        타고난 기질 유형을 확인할 수 있습니다.
+        나의 대표 힘을 확인할 수 있습니다.
       </p>
 
       <div style={{ margin: "16px 0 24px" }}>
-        <TemperamentDots />
+        <ForceDots />
       </div>
 
       <div style={{ marginBottom: 16 }}>
@@ -199,26 +199,26 @@ export function InputScreen({ onSubmit }: Props) {
         <p style={{ fontSize: 12, color: "var(--accent-text)", margin: 0, lineHeight: 1.6 }}>
           밤 11시~새벽 1시는 날짜가 바뀌는 시간대라 결과가 다르게 나올 수 있습니다. 이 시간대에
           태어나셨다면 &apos;출생시간을 모릅니다&apos;를 체크하여 먼저 결과를 확인해 주시기
-          바랍니다. 이후 해당 기질 글에 생년월일과 출생시간을 댓글로 남겨주시면 정확한 기질을
+          바랍니다. 이후 해당 힘 글에 생년월일과 출생시간을 댓글로 남겨주시면 정확한 결과를
           다시 확인해 드리겠습니다.
         </p>
       </div>
 
       <p style={{ fontSize: 12, color: "var(--text-muted)", textAlign: "center", margin: "0 0 20px" }}>
-        입력하신 정보는 기질 확인에만 사용되며 저장되지 않습니다.
+        입력하신 정보는 확인에만 사용되며 저장되지 않습니다.
       </p>
 
       {error && <p className="error-text" style={{ textAlign: "center", marginBottom: 12 }}>{error}</p>}
 
       <button className="primary" style={{ width: "100%" }} onClick={handleSubmit}>
-        기질 확인하기
+        대표 힘 보기
       </button>
 
       <p style={{ fontSize: 12, color: "var(--text-muted)", textAlign: "center", margin: "20px 0 12px" }}>
         다른 사람들과 공유해보세요
       </p>
       <ShareButtons
-        shareText="생년월일로 나의 타고난 기질을 확인해보세요."
+        shareText="생년월일로 나의 대표 힘을 확인해 보세요."
         shareUrl={typeof window !== "undefined" ? window.location.href : ""}
       />
     </div>

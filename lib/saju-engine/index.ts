@@ -1,7 +1,7 @@
 import { calculateDayPillar } from "./day-pillar";
 import { getTemperamentKeyFromGapja } from "@/data/temperament/gapja-temperament-map";
-import { TEMPERAMENT_TYPES } from "@/data/temperament/temperament-types";
-import { BirthInput, TemperamentResult } from "@/types/saju";
+import { FORCES, FORCE_OF_TEMPERAMENT } from "@/data/forces/forces";
+import { BirthInput, ForceResult } from "@/types/saju";
 
 function toBirthDateString({ year, month, day }: BirthInput): string {
   const mm = month.padStart(2, "0");
@@ -16,15 +16,12 @@ function toBirthTimeString(input: BirthInput): string | null {
   return `${hh}:${mm}`;
 }
 
-export function getTemperamentFromBirth(input: BirthInput): TemperamentResult {
+export function getForceFromBirth(input: BirthInput): ForceResult {
   const birthDate = toBirthDateString(input);
   const birthTime = toBirthTimeString(input);
 
   const { gapjaLabel } = calculateDayPillar({ birthDate, birthTime });
   const temperamentKey = getTemperamentKeyFromGapja(gapjaLabel);
 
-  return {
-    gapjaLabel,
-    temperament: TEMPERAMENT_TYPES[temperamentKey],
-  };
+  return { force: FORCES[FORCE_OF_TEMPERAMENT[temperamentKey]] };
 }

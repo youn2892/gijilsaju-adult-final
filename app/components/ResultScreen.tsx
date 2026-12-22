@@ -1,36 +1,32 @@
 "use client";
 
-import { TemperamentResult } from "@/types/saju";
+import { GRAPH_STORE_URL } from "@/data/forces/forces";
+import type { ForceResult } from "@/types/saju";
 import { ShareButtons } from "./ShareButtons";
 
 interface Props {
-  result: TemperamentResult;
+  result: ForceResult;
   onReset: () => void;
 }
 
 export function ResultScreen({ result, onReset }: Props) {
-  const { temperament } = result;
+  const { force } = result;
 
   return (
     <div>
-      <p style={{ fontSize: 12, color: "var(--text-muted)", textAlign: "center", margin: 0 }}>
-        기질 확인 결과
-      </p>
+      <p style={{ fontSize: 12, color: "var(--text-muted)", textAlign: "center", margin: 0 }}>나의 대표 힘</p>
 
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "20px 0 16px" }}>
-        <div
-          style={{
-            width: 56,
-            height: 56,
-            borderRadius: "50%",
-            background: temperament.color.circle,
-            marginBottom: 16,
-          }}
-        />
-        <p style={{ fontSize: 24, fontWeight: 500, margin: 0, textAlign: "center" }}>
-          당신은 {temperament.name}입니다
-        </p>
-      </div>
+      <p
+        style={{
+          fontSize: 40,
+          fontWeight: 700,
+          margin: "28px 0 20px",
+          textAlign: "center",
+          color: force.color,
+        }}
+      >
+        {force.name}
+      </p>
 
       <div
         style={{
@@ -40,46 +36,44 @@ export function ResultScreen({ result, onReset }: Props) {
           padding: 20,
         }}
       >
-        <p style={{ fontSize: 16, lineHeight: 1.7, margin: 0 }}>{temperament.oneLiner}</p>
+        <p style={{ fontSize: 16, lineHeight: 1.7, margin: 0 }}>{force.definition}</p>
       </div>
 
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 16, justifyContent: "center" }}>
-        {temperament.keywords.map((keyword) => (
-          <span
-            key={keyword}
-            style={{
-              fontSize: 13,
-              padding: "6px 12px",
-              borderRadius: "var(--radius)",
-              background: temperament.color.badgeBg,
-              color: temperament.color.badgeText,
-            }}
-          >
-            {keyword}
-          </span>
-        ))}
-      </div>
+      <p style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.7, margin: "16px 0 0" }}>
+        대표 힘은 나를 나타내는 여러 힘 가운데 하나입니다. 한 가지 힘만으로 사람을 다 설명할 수는 없습니다.
+      </p>
+      <p style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.7, margin: "6px 0 0" }}>
+        다섯 가지 힘이 어떤 모양으로 놓였는지는{" "}
+        <span style={{ color: force.color, fontWeight: 500 }}>기질등대 그래프</span>에서 볼 수 있습니다.
+      </p>
 
-      <a href={temperament.blogUrl} target="_blank" rel="noopener noreferrer" style={{ display: "block", marginTop: 24 }}>
+      <a href={force.blogUrl} target="_blank" rel="noopener noreferrer" style={{ display: "block", marginTop: 24 }}>
         <button className="primary" style={{ width: "100%" }}>
-          당신의 기질유형 더 자세히 알아보기
+          자세히 알아보기
         </button>
       </a>
+
+      <a href={GRAPH_STORE_URL} target="_blank" rel="noopener noreferrer" style={{ display: "block", marginTop: 10 }}>
+        <button style={{ width: "100%" }}>기질등대 그래프 보기</button>
+      </a>
+      <p style={{ fontSize: 12, color: "var(--text-muted)", textAlign: "center", margin: "6px 0 0" }}>
+        만 16세부터 구매할 수 있습니다.
+      </p>
 
       <p style={{ fontSize: 12, color: "var(--text-muted)", textAlign: "center", margin: "24px 0 12px" }}>
         결과 간직하기
       </p>
       <ShareButtons
-        shareText={`나는 ${temperament.name}! 나의 타고난 기질을 확인해보세요.`}
-        shareUrl={typeof window !== "undefined" ? `${window.location.origin}/result/${temperament.key}` : ""}
+        shareText={`나의 대표 힘은 ${force.name}입니다. 당신은?`}
+        shareUrl={typeof window !== "undefined" ? `${window.location.origin}/result/${force.key}` : ""}
       />
 
       <button style={{ width: "100%", marginTop: 12 }} onClick={onReset}>
-        다른 생년월일로 다시 확인하기
+        다른 생년월일로 다시 보기
       </button>
 
       <p style={{ fontSize: 12, color: "var(--text-muted)", textAlign: "center", margin: "24px 0 0" }}>
-        기질사주 | 위례등대사주
+        기질등대연구소
       </p>
     </div>
   );
