@@ -11,6 +11,9 @@ interface Props {
 
 export function ResultScreen({ result, onReset }: Props) {
   const { force } = result;
+  // 정의문은 ", 또는 " 앞뒤로 두 줄로 나누어 보여 줍니다 (글은 그대로)
+  const [first, second] = force.definition.split(", 또는 ");
+  const definitionLines = [`${first},`, `또는 ${second}`];
 
   return (
     <div>
@@ -28,8 +31,10 @@ export function ResultScreen({ result, onReset }: Props) {
       >
         {force.name}
       </p>
-      <p style={{ fontSize: 12, color: "var(--text-muted)", lineHeight: 1.6, margin: "0 0 16px", textAlign: "center" }}>
-        {force.definition}
+      <p style={{ fontSize: 12, color: "var(--text-muted)", lineHeight: 1.7, margin: "0 0 16px", textAlign: "center" }}>
+        {definitionLines[0]}
+        <br />
+        {definitionLines[1]}
       </p>
 
       <div
@@ -67,7 +72,7 @@ export function ResultScreen({ result, onReset }: Props) {
 
       <a href={force.blogUrl} target="_blank" rel="noopener noreferrer" style={{ display: "block", marginTop: 16 }}>
         <button className="primary" style={{ width: "100%" }}>
-          나의 힘 자세히 알아보기
+          나의 대표 힘 자세히 보기
         </button>
       </a>
 

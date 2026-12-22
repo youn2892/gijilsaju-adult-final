@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { BirthInput, Gender } from "@/types/saju";
+import { BirthInput, Calendar, Gender } from "@/types/saju";
+import { lunarToSolar } from "@/lib/lunar";
 import { ForceDots } from "./ForceDots";
 import { ShareButtons } from "./ShareButtons";
 
@@ -11,11 +12,15 @@ interface Props {
 
 const currentYear = new Date().getFullYear();
 
+const SELECTED = { borderColor: "#6B4423", color: "#6B4423", background: "#EFE6D3" } as const;
+
 function getDaysInMonth(year: number, month: number): number {
   return new Date(year, month, 0).getDate();
 }
 
 export function InputScreen({ onSubmit }: Props) {
+  const [calendar, setCalendar] = useState<Calendar>("solar");
+  const [isLeapMonth, setIsLeapMonth] = useState(false);
   const [year, setYear] = useState("");
   const [month, setMonth] = useState("");
   const [day, setDay] = useState("");
@@ -36,8 +41,21 @@ export function InputScreen({ onSubmit }: Props) {
     if (!month || Number.isNaN(m) || m < 1 || m > 12) {
       return "월을 1~12 사이로 입력해주세요.";
     }
-    if (!day || Number.isNaN(d) || d < 1 || d > getDaysInMonth(y, m)) {
-      return "일을 정확히 입력해주세요.";
+    if (calendar === "solar") {
+      if (!day || Number.isNaN(d) || d < 1 || d > getDaysInMonth(y, m)) {
+        return "일을 정확히 입력해주세요.";
+      }
+    } else {
+      if (!day || Number.isNaN(d) || d < 1 || d > 30) {
+        return "일을 정확히 입력해주세요.";
+      }
+      try {
+        lunarToSolar(y, m, d, isLeapMonth);
+      } catch {
+        return isLeapMonth
+          ? "입력하신 해에는 해당 윤달이 없거나 날짜가 맞지 않습니다. 윤달 체크를 확인해 주세요."
+          : "음력 날짜를 확인해 주세요. 해당 달에 없는 날짜입니다.";
+      }
     }
     if (!gender) {
       return "성별을 선택해주세요.";
@@ -63,6 +81,8 @@ export function InputScreen({ onSubmit }: Props) {
     }
     setError("");
     onSubmit({
+      calendar,
+      isLeapMonth: calendar === "lunar" && isLeapMonth,
       year,
       month,
       day,
@@ -96,7 +116,15 @@ export function InputScreen({ onSubmit }: Props) {
       </div>
 
       <div style={{ marginBottom: 16 }}>
-        <label style={{ display: "block", marginBottom: 6 }}>생년월일 (양력)</label>
+        <label style={{ display: "block", marginBottom: 6 }}>생년월일</label>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 8 }}>
+          <button type="button" onClick={() => setCalendar("solar")} style={calendar === "solar" ? SELECTED : undefined}>
+            양력
+          </button>
+          <button type="button" onClick={() => setCalendar("lunar")} style={calendar === "lunar" ? SELECTED : undefined}>
+            음력
+          </button>
+        </div>
         <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr 1fr", gap: 8 }}>
           <input
             type="text"
@@ -123,6 +151,12 @@ export function InputScreen({ onSubmit }: Props) {
             onChange={(e) => setDay(e.target.value.replace(/\D/g, ""))}
           />
         </div>
+        {calendar === "lunar" && (
+          <label style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 8 }}>
+            <input type="checkbox" checked={isLeapMonth} onChange={(e) => setIsLeapMonth(e.target.checked)} />
+            윤달입니다
+          </label>
+        )}
       </div>
 
       <div style={{ marginBottom: 16 }}>
@@ -133,7 +167,7 @@ export function InputScreen({ onSubmit }: Props) {
             onClick={() => setGender("male")}
             style={
               gender === "male"
-                ? { borderColor: "#378ADD", color: "#0C447C", background: "#E6F1FB" }
+                ? SELECTED
                 : undefined
             }
           >
@@ -144,7 +178,7 @@ export function InputScreen({ onSubmit }: Props) {
             onClick={() => setGender("female")}
             style={
               gender === "female"
-                ? { borderColor: "#378ADD", color: "#0C447C", background: "#E6F1FB" }
+                ? SELECTED
                 : undefined
             }
           >
@@ -196,11 +230,16 @@ export function InputScreen({ onSubmit }: Props) {
           marginBottom: 8,
         }}
       >
-        <p style={{ fontSize: 12, color: "var(--accent-text)", margin: 0, lineHeight: 1.6 }}>
+        <p style={{ fontSize: 12, color: "var(--accent-text)", margin: 0, lineHeight: 1.7 }}>
           밤 11시~새벽 1시는 날짜가 바뀌는 시간대라 결과가 다르게 나올 수 있습니다. 이 시간대에
-          태어나셨다면 &apos;출생시간을 모릅니다&apos;를 체크하여 먼저 결과를 확인해 주시기
-          바랍니다. 이후 해당 힘 글에 생년월일과 출생시간을 댓글로 남겨주시면 정확한 결과를
-          다시 확인해 드리겠습니다.
+          태어나셨다면 &apos;출생시간을 모릅니다&apos;를 체크해 먼저 확인해 주세요.
+        </p>
+        <p style={{ fontSize: 12, color: "var(--accent-text)", margin: "6px 0 0", lineHeight: 1.7 }}>
+          이후 해당 힘 글에{" "}
+          <span style={{ fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>
+            생년월일·출생시간을 비밀댓글
+          </span>
+          로 남겨 주시면 다시 확인해 드립니다.
         </p>
       </div>
 
