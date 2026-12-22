@@ -36,6 +36,16 @@ export default async function Image({ params }: { params: { type: string } }) {
           background: "#F8F2E7",
         }}
       >
+        <div
+          style={{
+            width: 96,
+            height: 96,
+            borderRadius: "50%",
+            background: force.color,
+            marginBottom: 32,
+            display: "flex",
+          }}
+        />
         <div style={{ fontSize: 28, color: "#8B6B3F", fontFamily: "NotoSansKR", display: "flex" }}>
           기질등대연구소
         </div>

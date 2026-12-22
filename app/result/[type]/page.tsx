@@ -16,7 +16,7 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!force) return {};
 
   const title = `나의 대표 힘은 ${force.name}입니다 | 기질등대연구소`;
-  const description = force.definition;
+  const description = force.oneLiner;
 
   return {
     metadataBase: new URL("https://gijilsaju-adult-final.vercel.app"),
@@ -48,7 +48,24 @@ export default function SharedResultPage({ params }: Props) {
           padding: 20,
         }}
       >
-        <p style={{ fontSize: 16, lineHeight: 1.7, margin: 0 }}>{force.definition}</p>
+        <p style={{ fontSize: 16, lineHeight: 1.7, margin: 0 }}>{force.oneLiner}</p>
+      </div>
+
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginTop: 16, justifyContent: "center" }}>
+        {force.keywords.map((keyword) => (
+          <span
+            key={keyword}
+            style={{
+              fontSize: 13,
+              padding: "6px 12px",
+              borderRadius: "var(--radius)",
+              background: "var(--accent-bg)",
+              color: force.color,
+            }}
+          >
+            {keyword}
+          </span>
+        ))}
       </div>
 
       <Link href="/" style={{ display: "block", marginTop: 24 }}>
