@@ -196,3 +196,10 @@ label {
   font-size: 14px;
   font-weight: 700;
 }
+
+/* 금색 형광펜 강조 */
+.mark {
+  color: var(--text-primary);
+  font-weight: 700;
+  background: linear-gradient(transparent 58%, rgba(224, 178, 109, 0.5) 58%);
+}

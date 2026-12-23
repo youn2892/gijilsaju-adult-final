@@ -36,9 +36,11 @@ export function ResultScreen({ result, onReset }: Props) {
       </div>
 
       <p style={{ fontSize: 12, color: "var(--text-secondary)", lineHeight: 1.7, margin: "12px 2px 0" }}>
-        대표 힘은 나를 나타내는 여러 힘 가운데 하나입니다. 한 가지 힘만으로 사람을 다 설명할 수는 없습니다. 다섯 가지 힘이
-        어떤 모양으로 놓였는지는{" "}
-        <span style={{ color: force.color, fontWeight: 500 }}>기질등대 그래프</span>에서 볼 수 있습니다.
+        한 가지 힘만으로 나를 다 설명할 수는 없지만,{" "}
+        <strong className="mark">대표 힘에서 나오는 나의 특징</strong>은 확인할 수 있습니다. 다섯 가지 힘이 어떻게
+        어우러지는지는{" "}
+        <strong style={{ color: force.color, textDecoration: "underline", textUnderlineOffset: 3 }}>기질등대 그래프</strong>
+        에서 볼 수 있습니다.
       </p>
 
       <a href={force.blogUrl} target="_blank" rel="noopener noreferrer" style={{ display: "block", marginTop: 16 }}>
