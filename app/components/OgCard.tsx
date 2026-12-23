@@ -21,7 +21,7 @@ export async function renderOgCard({ title, highlight, color }: { title: string;
           height: "100%",
           display: "flex",
           padding: 14,
-          background: "linear-gradient(45deg, #F2A24B 0%, #E1527F 55%, #8F55C9 100%)",
+          background: "linear-gradient(120deg, #DDA85F 0%, #E9C88F 100%)",
         }}
       >
         <div
@@ -39,7 +39,7 @@ export async function renderOgCard({ title, highlight, color }: { title: string;
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img alt="" src={`data:image/png;base64,${logo.toString("base64")}`} width={360} height={214} />
-          <div style={{ display: "flex", fontSize: highlight ? 44 : 84, color: "#3E2E1C", marginTop: 28 }}>{title}</div>
+          <div style={{ display: "flex", fontSize: highlight ? 44 : 84, color: "#3D3529", marginTop: 28 }}>{title}</div>
           {highlight ? (
             <div style={{ display: "flex", fontSize: 136, lineHeight: 1.2, color }}>{highlight}</div>
           ) : (

@@ -1,17 +1,16 @@
 :root {
-  --page-bg: #F8F2E7;
-  --surface: #FBF7EF;
-  --surface-muted: #F1E9D8;
-  --border: #D8CFBD;
-  --text-primary: #3E2E1C;
-  --text-secondary: #6B5A43;
-  --text-muted: #8B6B3F;
-  --accent-bg: #EFE6D3;
-  --accent-text: #6B4423;
+  --page-bg: #FBF8F2;
+  --surface: #FFFDF9;
+  --surface-muted: #F6EEDF;
+  --border: #E6DAC3;
+  --text-primary: #3D3529;
+  --text-secondary: #6A6154;
+  --text-muted: #857049;
+  --accent-bg: #F7EDD9;
+  --accent-text: #7A5A22;
   --radius: 14px;
   --radius-lg: 20px;
-  --insta-soft: linear-gradient(45deg, #A86A3C 0%, #A34C66 55%, #6F4F92 100%);
-  --insta: linear-gradient(45deg, #F2A24B 0%, #E1527F 55%, #8F55C9 100%);
+  --gold: linear-gradient(120deg, #DDA85F 0%, #E9C88F 100%);
 }
 
 * {
@@ -26,9 +25,9 @@ body {
 
 body {
   background:
-    radial-gradient(420px 320px at 100% 0%, rgba(225, 82, 127, 0.13), transparent 70%),
-    radial-gradient(380px 300px at 0% 18%, rgba(242, 162, 75, 0.16), transparent 70%),
-    radial-gradient(420px 360px at 100% 100%, rgba(143, 85, 201, 0.11), transparent 70%),
+    radial-gradient(420px 320px at 100% 0%, rgba(224, 178, 109, 0.22), transparent 70%),
+    radial-gradient(380px 300px at 0% 18%, rgba(240, 214, 170, 0.28), transparent 70%),
+    radial-gradient(420px 360px at 100% 100%, rgba(180, 180, 180, 0.16), transparent 70%),
     var(--page-bg);
   background-attachment: fixed;
   color: var(--text-primary);
@@ -67,14 +66,14 @@ button:active {
 }
 
 button.primary {
-  background: var(--insta-soft);
-  color: #fff;
+  background: var(--gold);
+  color: #3A2C14;
   border: none;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 button.primary:hover {
-  background: var(--insta-soft);
+  background: var(--gold);
   filter: brightness(1.05);
 }
 
@@ -93,7 +92,7 @@ input[type="number"] {
 input[type="text"]:focus,
 input[type="number"]:focus {
   outline: none;
-  border-color: #b9b4a6;
+  border-color: #D3A55C;
 }
 
 input[type="checkbox"] {
@@ -115,11 +114,11 @@ label {
 @keyframes glow {
   0%,
   100% {
-    filter: drop-shadow(0 0 4px rgba(242, 162, 75, 0.35));
+    filter: drop-shadow(0 0 4px rgba(224, 178, 109, 0.3));
     transform: scale(1);
   }
   50% {
-    filter: drop-shadow(0 0 16px rgba(225, 82, 127, 0.55));
+    filter: drop-shadow(0 0 16px rgba(224, 178, 109, 0.75));
     transform: scale(1.05);
   }
 }
@@ -145,8 +144,8 @@ label {
   border-radius: var(--radius-lg);
   background:
     linear-gradient(#fffdf9, #fffdf9) padding-box,
-    var(--insta) border-box;
-  box-shadow: 0 10px 28px rgba(225, 82, 127, 0.12);
+    var(--gold) border-box;
+  box-shadow: 0 10px 28px rgba(190, 145, 75, 0.14);
 }
 
 .hero-label {

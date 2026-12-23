@@ -13,7 +13,7 @@ interface Props {
 
 const currentYear = new Date().getFullYear();
 
-const SELECTED = { borderColor: "#6B4423", color: "#6B4423", background: "#EFE6D3" } as const;
+const SELECTED = { borderColor: "#D3A55C", color: "#7A5A22", background: "#F7EDD9", fontWeight: 600 } as const;
 
 function getDaysInMonth(year: number, month: number): number {
   return new Date(year, month, 0).getDate();
