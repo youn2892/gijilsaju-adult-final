@@ -39,7 +39,12 @@ export function ShareButtons({ shareText, shareUrl }: Props) {
         <button
           type="button"
           onClick={() => copyToClipboard("인스타그램")}
-          style={{ borderColor: "#D9A95F", color: "#7A5A22" }}
+          style={{
+            background: "linear-gradient(45deg, #F58529 0%, #DD2A7B 50%, #8134AF 100%) border-box",
+            borderColor: "transparent",
+            color: "#fff",
+            fontWeight: 600,
+          }}
         >
           인스타그램
         </button>
